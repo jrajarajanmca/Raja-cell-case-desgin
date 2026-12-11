@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer or creator profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "preferredLang": { "type": "string", "enum": ["en", "ta"] },
+        "plan": { "type": "string", "enum": ["free", "creator", "studio"] },
+        "aiCredits": { "type": "integer" },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLang", "plan", "aiCredits", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII for a user (email, phone, shipping address).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "defaultAddress": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "PhoneModel": {
+      "title": "PhoneModel",
+      "description": "Device catalog entry with exact physical dimensions and camera cutout geometry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "integer" },
+        "widthMm": { "type": "number" },
+        "heightMm": { "type": "number" },
+        "thicknessMm": { "type": "number" },
+        "cornerRadiusMm": { "type": "number" },
+        "cutoutType": { "type": "string", "enum": ["square-island", "vertical-pill", "horizontal-bar", "circle-island", "triple-ring", "dual-corner"] },
+        "cutoutX": { "type": "number" },
+        "cutoutY": { "type": "number" },
+        "cutoutW": { "type": "number" },
+        "cutoutH": { "type": "number" },
+        "cutoutRadius": { "type": "number" },
+        "basePriceInr": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brand", "name", "widthMm", "heightMm", "thicknessMm", "cornerRadiusMm", "cutoutType", "cutoutX", "cutoutY", "cutoutW", "cutoutH", "basePriceInr", "isActive", "createdAt", "updatedAt"]
+    },
+    "DesignTemplate": {
+      "title": "DesignTemplate",
+      "description": "Curated studio cover template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "titleTa": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "previewUrl": { "type": "string", "maxLength": 500 },
+        "bgColor": { "type": "string", "maxLength": 30 },
+        "accentColor": { "type": "string", "maxLength": 30 },
+        "headlineText": { "type": "string", "maxLength": 120 },
+        "subText": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "bgColor", "accentColor", "isActive", "createdAt", "updatedAt"]
+    },
+    "SavedDesign": {
+      "title": "SavedDesign",
+      "description": "User's custom cover design project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "modelId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "finish": { "type": "string", "enum": ["matte", "glossy", "tempered-glass", "magsafe-armor"] },
+        "bgColor": { "type": "string", "maxLength": 30 },
+        "thumbnailUrl": { "type": "string", "maxLength": 350000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "layersCount": { "type": "integer" },
+        "sourceType": { "type": "string", "enum": ["studio", "ai", "template"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "modelId", "modelName", "brand", "finish", "bgColor", "layersCount", "sourceType", "createdAt", "updatedAt"]
+    },
+    "StoreProduct": {
+      "title": "StoreProduct",
+      "description": "Physical mobile case product listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleTa": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "material": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "finish": { "type": "string", "enum": ["matte", "glossy", "tempered-glass", "magsafe-armor"] },
+        "priceInr": { "type": "number" },
+        "compareAtInr": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 800 },
+        "descriptionTa": { "type": "string", "maxLength": 800 },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "material", "finish", "priceInr", "imageUrl", "inStock", "featured", "createdAt", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "User shopping cart.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "items", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Physical mobile case order with server-verified Razorpay payment status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 5, "maxLength": 12 },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "shippingInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["placed", "verified", "printing", "shipped", "delivered", "cancelled"] },
+        "paymentId": { "type": "string", "maxLength": 128 },
+        "razorpayOrderId": { "type": "string", "maxLength": 128 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 128 },
+        "paymentProof": { "type": "string", "maxLength": 128 },
+        "printingPartnerId": { "type": "string", "maxLength": 128 },
+        "trackingCode": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "orderNumber", "customerName", "customerPhone", "shippingAddress", "city", "state", "pincode", "items", "subtotalInr", "shippingInr", "totalInr", "currency", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Verified Razorpay transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "razorpayOrderId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "razorpayPaymentId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "paymentProof": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "amountInr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "status": { "type": "string", "enum": ["verified", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "orderId", "razorpayOrderId", "razorpayPaymentId", "paymentProof", "amountInr", "currency", "status", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Creator/Studio subscription record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "enum": ["free", "creator", "studio"] },
+        "priceInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "cancelled", "expired"] },
+        "aiCreditsMonthly": { "type": "integer" },
+        "razorpayPaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "planId", "priceInr", "status", "aiCreditsMonthly", "createdAt", "updatedAt"]
+    },
+    "AiGenerationLog": {
+      "title": "AiGenerationLog",
+      "description": "AI cover artwork generation usage record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "stylePreset": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "modelUsed": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["succeeded", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "prompt", "stylePreset", "modelUsed", "status", "createdAt"]
+    },
+    "PrintingPartner": {
+      "title": "PrintingPartner",
+      "description": "Fulfillment & UV printing hub partner managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "turnaroundHours": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "ordersFulfilled": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "city", "state", "turnaroundHours", "active", "ordersFulfilled", "createdAt", "updatedAt"]
+    },
+    "PricingConfig": {
+      "title": "PricingConfig",
+      "description": "Global INR pricing configuration.",
+      "type": "object",
+      "properties": {
+        "baseMatteInr": { "type": "number" },
+        "baseGlossyInr": { "type": "number" },
+        "baseGlassInr": { "type": "number" },
+        "baseMagSafeInr": { "type": "number" },
+        "shippingFeeInr": { "type": "number" },
+        "freeShippingThresholdInr": { "type": "number" },
+        "creatorPlanInr": { "type": "number" },
+        "studioPlanInr": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["baseMatteInr", "baseGlossyInr", "baseGlassInr", "baseMagSafeInr", "shippingFeeInr", "freeShippingThresholdInr", "creatorPlanInr", "studioPlanInr", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document for user"
+    },
+    "/phoneModels/{modelId}": {
+      "schema": { "$ref": "#/entities/PhoneModel" },
+      "description": "Supported smartphone catalog with physical dimensions and cutouts"
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/DesignTemplate" },
+      "description": "Curated cover design templates"
+    },
+    "/designs/{designId}": {
+      "schema": { "$ref": "#/entities/SavedDesign" },
+      "description": "User-saved cover design projects"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/StoreProduct" },
+      "description": "Physical mobile case storefront catalog"
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "Per-user shopping cart"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer physical case orders"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Verified Razorpay payment ledger"
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Creator and Studio subscriptions"
+    },
+    "/aiGenerations/{genId}": {
+      "schema": { "$ref": "#/entities/AiGenerationLog" },
+      "description": "AI generation usage logs"
+    },
+    "/printingPartners/{partnerId}": {
+      "schema": { "$ref": "#/entities/PrintingPartner" },
+      "description": "Fulfillment printing hubs"
+    },
+    "/pricingConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PricingConfig" },
+      "description": "Global INR pricing configuration"
+    }
+  }
+}

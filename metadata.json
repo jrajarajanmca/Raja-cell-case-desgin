@@ -1,0 +1,6 @@
+{
+  "name": "RAJA CASE STUDIO",
+  "description": "AI-powered custom smartphone cover design studio and personalized physical mobile case store by AI DIGITAL SOLUTIONS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
